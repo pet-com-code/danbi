@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const services = [
+  { id: 'shop', label: '펫쇼핑', title: '우리 아이에게 꼭 맞는 것', text: '강아지와 고양이를 위한 용품을 둘러보세요.', icon: '🛍️' },
+  { id: 'find', label: '펫줍', title: '함께 찾고, 안전하게 만나요', text: '잃어버린 아이와 보호 중인 아이의 소식을 나눠요.', icon: '🐾' },
+  { id: 'shorts', label: '펫쇼츠', title: '오늘의 귀여움을 나눠요', text: '반려동물의 짧은 순간을 영상으로 만나보세요.', icon: '🎬' },
+];
+---
+
+<BaseLayout title="포근한 발자국 | 반려생활 플랫폼">
+  <header>
+    <a class="brand" href="/">포근한 발자국<span>pet days, better together</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#shop">펫쇼핑</a>
+      <a href="#find">펫줍</a>
+      <a href="#shorts">펫쇼츠</a>
+    </nav>
+    <a class="login" href="#start">시작하기</a>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">반려생활을 더 다정하게</p>
+      <h1>함께라서 더 좋은<br /><em>우리의 매일</em></h1>
+      <p class="intro">필요한 것을 찾고, 소중한 인연을 잇고,<br />사랑스러운 순간을 나눠요.</p>
+      <a class="cta" href="#services">세 가지 이야기 만나보기 <span>→</span></a>
+      <div class="pet-art" aria-hidden="true"><span>🐕</span><span>🐈</span><i>✦</i></div>
+      <div class="hero-note">하루하루 쌓이는<br />작은 행복을 위해</div>
+    </section>
+    <section id="services" class="services">
+      <div class="section-heading"><p class="eyebrow">ONE HOME, THREE STORIES</p><h2>반려생활의 모든 순간</h2></div>
+      <div class="cards">
+        {services.map((service) => (
+          <article id={service.id} class={`card ${service.id}`}>
+            <div class="card-top"><span class="icon">{service.icon}</span><span class="arrow">↗</span></div>
+            <p class="eyebrow">{service.label}</p>
+            <h3>{service.title}</h3>
+            <p>{service.text}</p>
+            <a href={`#${service.id}`}>둘러보기 <span>→</span></a>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section id="start" class="join"><p>반려동물과 함께하는 더 다정한 하루</p><h2>우리, 여기서 만나요</h2><a href="#services">함께 시작하기 <span>→</span></a></section>
+  </main>
+  <footer><a class="brand" href="/">포근한 발자국<span>pet days, better together</span></a><small>반려생활의 모든 순간을 함께합니다.</small></footer>
+</BaseLayout>
+
+<style>
+  header { height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(6vw, calc((100vw - 1200px)/2)); background: #fff; }
+  .brand { font-weight: 800; font-size: 19px; letter-spacing: -.05em; color: #344738; }
+  .brand span { display: block; color: #9aa397; font-size: 9px; letter-spacing: .08em; font-weight: 500; margin-top: 2px; }
+  nav { display:flex; gap: 36px; color: #68756a; font-size: 14px; }
+  .login, .cta, .join a { background: #385747; color: #fff; border-radius: 99px; padding: 12px 22px; font-size: 13px; }
+  .hero { min-height: 485px; background: #eaf0e7; position:relative; padding: 88px max(12vw, calc((100vw - 1100px)/2)); overflow:hidden; }
+  .eyebrow { color:#8a9c82; font-size:11px; font-weight:700; letter-spacing:.15em; margin:0 0 16px; }
+  h1 { font-size: clamp(42px, 5.3vw, 66px); line-height:1.2; letter-spacing:-.07em; margin:0; color:#344738; }
+  h1 em { font-style:normal; color:#73936d; }
+  .intro { line-height:1.85; color:#738073; font-size:15px; margin:20px 0 28px; }
+  .cta { display:inline-flex; gap:28px; align-items:center; }
+  .pet-art { position:absolute; right:15%; top:60px; width:330px; height:330px; border-radius:50%; background:#d9e4d3; display:grid; place-items:center; font-size:120px; box-shadow:inset 0 0 0 22px #e3ebdf; }
+  .pet-art span:first-child { position:absolute; left:32px; bottom:36px; transform:rotate(-12deg); font-size:112px; }
+  .pet-art span:nth-child(2) { position:absolute; right:28px; top:36px; transform:rotate(9deg); font-size:104px; }
+  .pet-art i { position:absolute; right:70px; bottom:42px; font-size:40px; color:#c1a96c; }
+  .hero-note { position:absolute; right:9%; bottom:42px; color:#82917e; font-size:12px; line-height:1.6; }
+  .services { max-width:1100px; margin:0 auto; padding:78px 24px 86px; }
+  .section-heading { text-align:center; margin-bottom:32px; }
+  h2 { color:#344738; font-size:30px; letter-spacing:-.06em; margin:0; }
+  .cards { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  .card { min-height:240px; border-radius:18px; padding:24px; background:#fff; box-shadow:0 8px 32px #32452c0b; }
+  .card.find { background:#f4f1e9; }.card.shorts { background:#f0edf2; }
+  .card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+  .icon { font-size:28px; }.arrow { color:#9ba497; }
+  .card .eyebrow { margin-bottom:9px; }
+  h3 { color:#344738; margin:0 0 8px; font-size:19px; letter-spacing:-.04em; }
+  .card > p:not(.eyebrow) { color:#828b80; font-size:13px; line-height:1.65; min-height:42px; margin:0 0 16px; }
+  .card > a { color:#58725a; font-size:12px; font-weight:700; }.card > a span { margin-left:12px; }
+  .join { text-align:center; padding:48px 20px; background:#f1f3ec; }.join p { color:#8a9c82; font-size:12px; }.join h2 { margin-bottom:22px; }
+  footer { padding:28px max(6vw, calc((100vw - 1200px)/2)); display:flex; align-items:center; justify-content:space-between; background:#fff; }
+  footer small { color:#a2aaa0; font-size:11px; }
+  @media (max-width:700px) { header { padding:0 20px; height:68px; } nav { gap:12px; font-size:12px; } .login { display:none; } .hero { padding:60px 26px 290px; } .pet-art { width:230px; height:230px; top:auto; bottom:35px; right:calc(50% - 115px); font-size:90px; } .pet-art span:first-child { font-size:82px; } .pet-art span:nth-child(2) { font-size:78px; } .hero-note { right:20px; bottom:24px; font-size:10px; } .cards { grid-template-columns:1fr; } .services { padding:58px 20px; } footer { padding:24px 20px; gap:16px; } }
+</style>

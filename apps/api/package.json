@@ -1,0 +1,25 @@
+{
+  "name": "@pet-platform/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "deploy": "wrangler deploy",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply pet-platform-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply pet-platform-db --remote",
+    "cf:types": "wrangler types"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.0",
+    "hono": "^4.11.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "drizzle-kit": "^0.31.0",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.50.0"
+  }
+}
